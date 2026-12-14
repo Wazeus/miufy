@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+*.local
+
+# Runtime data
+data/
+music/
+inbox/
+*.db
+*.db-wal
+*.db-shm
+*.log
+jwt.secret
+
+# Env & IDE
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local-only scripts & personal agent notes
+scripts/
+AGENTS.local.md

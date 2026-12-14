@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="miufy-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e3d47" />
+      <stop offset="55%" stop-color="#112228" />
+      <stop offset="100%" stop-color="#091317" />
+    </linearGradient>
+    <radialGradient id="miufy-glow" cx="26%" cy="18%" r="74%">
+      <stop offset="0%" stop-color="rgba(92, 194, 204, 0.28)" />
+      <stop offset="100%" stop-color="rgba(92, 194, 204, 0)" />
+    </radialGradient>
+    <linearGradient id="miufy-rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="rgba(255, 244, 214, 0.30)" />
+      <stop offset="50%" stop-color="rgba(244, 201, 93, 0.16)" />
+      <stop offset="100%" stop-color="rgba(255, 255, 255, 0.08)" />
+    </linearGradient>
+    <radialGradient id="miufy-disc" cx="36%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#1a3038" />
+      <stop offset="100%" stop-color="#091317" />
+    </radialGradient>
+    <linearGradient id="miufy-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fce494" />
+      <stop offset="100%" stop-color="#e5b038" />
+    </linearGradient>
+    <filter id="miufy-sh" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="4" flood-color="#000000" flood-opacity="0.38" />
+    </filter>
+  </defs>
+
+  <!-- Full-bleed squircle base -->
+  <rect width="128" height="128" rx="30" fill="url(#miufy-bg)" />
+  <rect width="128" height="128" rx="30" fill="url(#miufy-glow)" />
+  <rect x="1.25" y="1.25" width="125.5" height="125.5" rx="28.75" stroke="url(#miufy-rim)" stroke-width="2.5" />
+
+  <!-- Vinyl disc -->
+  <circle cx="58.5" cy="68" r="38" fill="url(#miufy-disc)" stroke="rgba(245, 240, 230, 0.22)" stroke-width="1.6" />
+  <g stroke="rgba(245, 240, 230, 0.24)" stroke-width="2" stroke-linecap="round">
+    <path d="M 29.5 60.2 A 30 30 0 0 1 53.3 38.5" />
+    <path d="M 37.4 60.3 A 22.5 22.5 0 0 1 52.7 46.3" />
+    <path d="M 87.5 75.8 A 30 30 0 0 1 63.7 97.5" />
+    <path d="M 79.6 75.7 A 22.5 22.5 0 0 1 64.3 89.7" />
+  </g>
+  <circle cx="58.5" cy="68" r="13.2" fill="url(#miufy-gold)" />
+  <circle cx="58.5" cy="68" r="9.4" stroke="#221503" stroke-opacity="0.22" stroke-width="1.1" />
+  <circle cx="58.5" cy="68" r="4" fill="#0c171b" />
+
+  <!-- Angled metadata tag -->
+  <g transform="translate(89.5, 38) rotate(-40)" filter="url(#miufy-sh)">
+    <path d="M -17 -13.5 H 6.5 C 9 -13.5 11.2 -12.5 13 -10.8 L 21.2 -2.6 C 22.7 -1.1 22.7 1.1 21.2 2.6 L 13 10.8 C 11.2 12.5 9 13.5 6.5 13.5 H -17 C -20.3 13.5 -23 10.8 -23 7.5 V -7.5 C -23 -10.8 -20.3 -13.5 -17 -13.5 Z" fill="url(#miufy-gold)" stroke="rgba(255, 250, 232, 0.35)" stroke-width="1.1" />
+    <rect x="-15.5" y="-5.4" width="14.5" height="3.4" rx="1.7" fill="#221503" fill-opacity="0.46" />
+    <rect x="-15.5" y="1.8" width="10" height="3.4" rx="1.7" fill="#221503" fill-opacity="0.46" />
+    <circle cx="11.2" cy="0" r="3.7" fill="#0c171b" />
+  </g>
+</svg>

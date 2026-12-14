@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "MiSans";
+  src: url("./assets/fonts/MiSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MiSans";
+  src: url("./assets/fonts/MiSans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MiSans";
+  src: url("./assets/fonts/MiSans-Semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MiSans";
+  src: url("./assets/fonts/MiSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "MiSans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+/* ---- Default: 晨雾青 (mist, light) ---- */
+:root,
+:root[data-preset="mist"] {
+  color-scheme: light;
+  --bg: #eff4f3;
+  --water-top: #dce9e7;
+  --water-bot: #eff4f3;
+  --ink: #152328;
+  --ink-bright: #0c171b;
+  --ink-2: rgba(21, 35, 40, 0.72);
+  --ink-3: rgba(21, 35, 40, 0.52);
+  --accent: #3c7c86;
+  --accent-hover: #316972;
+  --accent-soft: rgba(60, 124, 134, 0.12);
+  --accent-ink: #ffffff;
+  --panel: rgba(255, 255, 255, 0.72);
+  --panel-strong: rgba(255, 255, 255, 0.90);
+  --panel-subtle: rgba(21, 35, 40, 0.045);
+  --topbar-bg: rgba(239, 244, 243, 0.78);
+  --line: rgba(21, 35, 40, 0.16);
+  --line-soft: rgba(21, 35, 40, 0.09);
+  --glass-shadow: 0 8px 28px -8px rgba(21, 44, 52, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --dock-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(244, 248, 247, 0.74));
+  --dock-shadow: 0 12px 36px -8px rgba(21, 44, 52, 0.22), 0 2px 6px rgba(21, 44, 52, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --seg-track: rgba(21, 35, 40, 0.065);
+  --seg-on: rgba(255, 255, 255, 0.92);
+  --seg-on-shadow: 0 1px 3px rgba(21, 44, 52, 0.12), inset 0 0 0 0.5px rgba(21, 35, 40, 0.08);
+  --ok: #18754b;
+  --warn: #b06e14;
+  --bad: #c8442e;
+  --ambient-opacity: 0.16;
+}
+
+/* ---- 暖宣纸 (paper, light) ---- */
+:root[data-preset="paper"] {
+  color-scheme: light;
+  --bg: #f7f3eb;
+  --water-top: #ece3d4;
+  --water-bot: #f7f3eb;
+  --ink: #26211c;
+  --ink-bright: #181410;
+  --ink-2: rgba(38, 33, 28, 0.72);
+  --ink-3: rgba(38, 33, 28, 0.52);
+  --accent: #a8613a;
+  --accent-hover: #91512e;
+  --accent-soft: rgba(168, 97, 58, 0.12);
+  --accent-ink: #fffdf8;
+  --panel: rgba(255, 253, 248, 0.76);
+  --panel-strong: rgba(255, 253, 248, 0.92);
+  --panel-subtle: rgba(38, 33, 28, 0.045);
+  --topbar-bg: rgba(247, 243, 235, 0.80);
+  --line: rgba(38, 33, 28, 0.16);
+  --line-soft: rgba(38, 33, 28, 0.09);
+  --glass-shadow: 0 8px 28px -8px rgba(56, 40, 22, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --dock-bg: linear-gradient(180deg, rgba(255, 253, 248, 0.88), rgba(248, 243, 234, 0.78));
+  --dock-shadow: 0 12px 36px -8px rgba(56, 40, 22, 0.22), 0 2px 6px rgba(56, 40, 22, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --seg-track: rgba(38, 33, 28, 0.065);
+  --seg-on: rgba(255, 253, 248, 0.95);
+  --seg-on-shadow: 0 1px 3px rgba(56, 40, 22, 0.12), inset 0 0 0 0.5px rgba(38, 33, 28, 0.08);
+  --ok: #2b7347;
+  --warn: #a46418;
+  --bad: #b7402c;
+  --ambient-opacity: 0.15;
+}
+
+/* ---- 夜渡深青 (night, dark) ---- */
+:root[data-preset="night"] {
+  color-scheme: dark;
+  --bg: #0d1417;
+  --water-top: #17323a;
+  --water-bot: #0d1417;
+  --ink: #f6f3ec;
+  --ink-bright: #ffffff;
+  --ink-2: rgba(246, 243, 236, 0.74);
+  --ink-3: rgba(246, 243, 236, 0.50);
+  --accent: #f4c95d;
+  --accent-hover: #f8d781;
+  --accent-soft: rgba(244, 201, 93, 0.14);
+  --accent-ink: #241503;
+  --panel: rgba(16, 26, 30, 0.68);
+  --panel-strong: rgba(20, 32, 37, 0.86);
+  --panel-subtle: rgba(246, 243, 236, 0.055);
+  --topbar-bg: rgba(13, 20, 23, 0.72);
+  --line: rgba(246, 243, 236, 0.15);
+  --line-soft: rgba(246, 243, 236, 0.08);
+  --glass-shadow: 0 10px 32px -6px rgba(0, 0, 0, 0.34), inset 0 0.5px 0 rgba(255, 255, 255, 0.14);
+  --dock-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.03) 48%), rgba(14, 22, 26, 0.76);
+  --dock-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.25), inset 0 0.5px 0 rgba(255, 255, 255, 0.22);
+  --seg-track: rgba(0, 0, 0, 0.28);
+  --seg-on: linear-gradient(180deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.10));
+  --seg-on-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 3px rgba(0, 0, 0, 0.32);
+  --ok: #9fe0b4;
+  --warn: #f4c95d;
+  --bad: #ff8d78;
+  --ambient-opacity: 0.28;
+}
+
+/* ---- 玄墨纯黑 (obsidian, dark) ---- */
+:root[data-preset="obsidian"] {
+  color-scheme: dark;
+  --bg: #040506;
+  --water-top: #0d1216;
+  --water-bot: #040506;
+  --ink: #f2f0ea;
+  --ink-bright: #ffffff;
+  --ink-2: rgba(242, 240, 234, 0.72);
+  --ink-3: rgba(242, 240, 234, 0.48);
+  --accent: #f0c050;
+  --accent-hover: #f6d178;
+  --accent-soft: rgba(240, 192, 80, 0.14);
+  --accent-ink: #1e1302;
+  --panel: rgba(16, 19, 23, 0.78);
+  --panel-strong: rgba(20, 24, 29, 0.92);
+  --panel-subtle: rgba(242, 240, 234, 0.055);
+  --topbar-bg: rgba(6, 8, 10, 0.78);
+  --line: rgba(242, 240, 234, 0.14);
+  --line-soft: rgba(242, 240, 234, 0.075);
+  --glass-shadow: 0 10px 32px -6px rgba(0, 0, 0, 0.55), inset 0 0.5px 0 rgba(255, 255, 255, 0.11);
+  --dock-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02) 48%), rgba(12, 14, 17, 0.84);
+  --dock-shadow: 0 14px 40px rgba(0, 0, 0, 0.62), inset 0 0.5px 0 rgba(255, 255, 255, 0.18);
+  --seg-track: rgba(0, 0, 0, 0.45);
+  --seg-on: linear-gradient(180deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.08));
+  --seg-on-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 3px rgba(0, 0, 0, 0.45);
+  --ok: #9fe0b4;
+  --warn: #f0c050;
+  --bad: #ff8d78;
+  --ambient-opacity: 0.24;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "MiSans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+/* ---- TrackFerry-inspired layout & surface helpers ---- */
+.tf-canvas {
+  background: linear-gradient(180deg, var(--water-top) 0%, var(--bg) 320px, var(--bg) 100%);
+  color: var(--ink);
+}
+
+.tf-ambient-layer {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 75% 42% at 50% -6%,
+    rgb(var(--ambient-rgb, 60 124 134) / var(--ambient-opacity)),
+    transparent 72%
+  );
+  transition: opacity 700ms ease, background 700ms ease;
+}
+
+.tf-topbar {
+  background: transparent;
+  border-bottom: none;
+}
+
+.tf-surface {
+  background: var(--panel);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid var(--line-soft);
+  box-shadow: var(--glass-shadow);
+  border-radius: 16px;
+}
+
+.tf-surface-flat {
+  background: var(--panel);
+  border-color: var(--line-soft);
+}
+
+.tf-glass-dock {
+  background: var(--dock-bg);
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  border: 1px solid var(--line);
+  box-shadow: var(--dock-shadow);
+}
+
+.tf-well {
+  background: var(--panel-subtle);
+  border: 1px solid var(--line-soft);
+}
+
+.tf-line {
+  border-color: var(--line);
+}
+
+.tf-line-soft {
+  border-color: var(--line-soft);
+}
+
+.tf-row {
+  border-bottom: 1px solid var(--line-soft);
+}
+.tf-row:hover {
+  background: var(--panel-subtle);
+}
+
+.tf-row-active {
+  background: var(--accent-soft);
+}
+.tf-row-active:hover {
+  background: var(--accent-soft);
+}
+
+.tf-chip {
+  background: var(--panel-subtle);
+  color: var(--ink-2);
+  border: 1px solid var(--line-soft);
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.tf-chip:hover {
+  background: var(--line-soft);
+  color: var(--ink);
+}
+
+.tf-chip-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
+  font-weight: 500;
+}
+.tf-chip-active:hover {
+  background: var(--accent-hover);
+  color: var(--accent-ink);
+}
+
+.tf-seg-track {
+  background: var(--seg-track);
+  border: 1px solid var(--line-soft);
+}
+
+.tf-seg-btn {
+  color: var(--ink-2);
+  transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+.tf-seg-btn:hover {
+  color: var(--ink);
+}
+
+.tf-seg-btn-active {
+  background: var(--seg-on);
+  color: var(--ink-bright);
+  box-shadow: var(--seg-on-shadow);
+  font-weight: 500;
+}
+
+.tf-accent-text {
+  color: var(--accent);
+}
+
+.tf-accent-btn {
+  background: var(--accent);
+  color: var(--accent-ink);
+  transition: background-color 150ms ease, transform 120ms ease;
+}
+.tf-accent-btn:hover {
+  background: var(--accent-hover);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.miufy-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.miufy-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+}
+.miufy-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}

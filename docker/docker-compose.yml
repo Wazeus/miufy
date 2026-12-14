@@ -1,0 +1,32 @@
+services:
+  miufy:
+    image: ${MIUFY_IMAGE:-ghcr.io/wazeus/miufy:latest}
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: miufy
+    restart: unless-stopped
+    labels:
+      - "com.centurylinklabs.watchtower.enable=false"
+    ports:
+      - "${MIUFY_PORT:-8004}:8004"
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+      - PUID=${PUID:-1000}         # Match host music directory UID
+      - PGID=${PGID:-1000}         # Match host music directory GID (e.g. 1001 on fnOS)
+      - UMASK=${UMASK:-022}
+      - MIUFY_PORT=8004
+      # - MIUFY_AUTH_DISABLED=false
+      # - MIUFY_ADMIN_USER=admin
+      # - MIUFY_ADMIN_PASSWORD=change-me
+      # - MIUFY_BASE_PATH=
+    volumes:
+      - ${MUSIC_DIR:-./music}:/music   # Host music library directory
+      # - ${INBOX_DIR:-./inbox}:/inbox # Optional dedicated inbox/watch directory
+      - ${DATA_DIR:-./data}:/data      # Persistent DB, cover cache, and quarantine trash
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8004/api/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
